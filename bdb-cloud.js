@@ -115,7 +115,10 @@ const downloads={save:async({filename,data})=>{const u=URL.createObjectURL(data 
 function installClaude(){
  const make={db:dbAdapter,user:userAdapter,embed:embedAdapter,downloads:()=>downloads},cache={};
  window.claude={use:async n=>make[n]?(cache[n]??=make[n]()):null};
- window.BDB_CLOUD={signOut:async()=>{await SB.auth.signOut();location.reload()},profil:()=>PROFIL};
+ window.BDB_CLOUD={signOut:async()=>{await SB.auth.signOut();location.reload()},profil:()=>PROFIL,
+  upload:async(blob,path)=>{const {data,error}=await SB.storage.from('photos').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(error)throw error;return data.path},
+  url:async path=>{const {data,error}=await SB.storage.from('photos').createSignedUrl(path,3600);if(error)throw error;return data.signedUrl},
+  download:async path=>{const {data,error}=await SB.storage.from('photos').download(path);if(error)throw error;return data}};
 }
 function afterWrite(){
  /* Déconnexion : le bouton de l'application ferme aussi la session serveur */
