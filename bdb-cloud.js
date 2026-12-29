@@ -103,10 +103,10 @@ function embedAdapter(){
  return {render:async(el,call)=>{
   const slug=String(call?.input?.slug||''),h=slug.includes('#')?slug.slice(slug.indexOf('#')):'';
   let input=call?.input?.input||null;const subs=[];
-  const f=document.createElement('iframe');f.src='planning.html'+h;f.title='Planning';f.style.cssText='width:100%;height:82vh;border:0;display:block;border-radius:8px;background:#fff';
+  const f=document.createElement('iframe');f.src='planning.html?inapp'+h;f.title='Planning';f.style.cssText='width:100%;height:82vh;border:0;display:block;background:transparent';
   el.innerHTML='';el.appendChild(f);
   const send=()=>{try{f.contentWindow.postMessage({t:'bdb-input',input},location.origin)}catch(e){}};
-  addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==f.contentWindow)return;const d=e.data;if(!d)return;if(d.t==='bdb-ready')send();if(d.t==='bdb-emit')subs.forEach(fn=>fn(d.o))});
+  addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==f.contentWindow)return;const d=e.data;if(!d)return;if(d.t==='bdb-ready')send();if(d.t==='bdb-h'&&d.h>0)f.style.height=Math.max(420,Math.min(d.h,20000))+'px';if(d.t==='bdb-emit')subs.forEach(fn=>fn(d.o))});
   return {status:'live',update:c=>{input=c?.input?.input||null;send()},onMessage:fn=>{subs.push(fn)},onStatus:()=>{},remove:()=>f.remove()};
  }};
 }
