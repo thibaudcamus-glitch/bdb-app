@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Application BDB</title>
+<link rel="icon" href="img/icone.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Rubik,system-ui,sans-serif;background:#2A2B2D;color:#fff;min-height:100vh}
+#gate{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#gate[hidden]{display:none}
+.g-l{padding:48px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(rgba(42,43,45,.55),rgba(42,43,45,.85)),url(fond.jpg) center/cover}
+.g-l img{width:220px}
+.g-l h1{font-weight:800;text-transform:uppercase;font-size:clamp(30px,4vw,48px);line-height:1.05;margin:0}
+.g-r{display:grid;place-items:center;padding:32px 20px;background:#DDDDDD;color:#2A2B2D}
+#gate-box{width:min(380px,100%);background:#fff;border-radius:14px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+#gate-box h2{margin:0 0 4px;font-weight:800;text-transform:uppercase;font-size:24px}
+.g-sub{margin:0 0 18px;color:#555;font-size:15px}
+label{display:block;font-weight:500;font-size:14px;margin:12px 0 6px}
+input{width:100%;font:inherit;font-size:16px;min-height:46px;padding:0 12px;border:1px solid #bbb;border-radius:8px;background:#fff;color:#2A2B2D}
+input:focus{outline:3px solid #F5E83A;outline-offset:1px;border-color:#2A2B2D}
+button{margin-top:18px;width:100%;min-height:48px;border:0;border-radius:8px;background:#2A2B2D;color:#F5E83A;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+button:disabled{opacity:.6}
+#g-err{color:#b00020;min-height:1.4em;margin:10px 0 0;font-size:14px}
+@media(max-width:760px){#gate{grid-template-columns:1fr}.g-l{padding:28px 20px;min-height:220px}.g-l img{width:170px}.g-l h1{font-size:28px;margin-top:24px}}
+</style>
+</head>
+<body>
+<div id="gate">
+<div class="g-l"><img src="img/logo-baseline-blanc.svg" alt="BDB Travaux Publics"><h1>L'espace BDB</h1></div>
+<div class="g-r"><div id="gate-box" aria-live="polite"><p>Chargement…</p></div></div>
+</div>
+<noscript>JavaScript est nécessaire.</noscript>
+<script src="vendor/supabase-2.119.0.js"></script>
+<script src="bdb-cloud.js" data-app="app"></script>
+</body>
+</html>

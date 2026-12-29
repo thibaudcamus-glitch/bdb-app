@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_1" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 87.85 85.64">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #f5e83a;
+      }
+    </style>
+  </defs>
+  <g id="_2" data-name="2">
+    <circle class="cls-1" cx="21.45" cy="21.23" r="13.01"/>
+    <circle class="cls-1" cx="66.3" cy="21.23" r="13.01"/>
+    <circle class="cls-1" cx="66.3" cy="65.23" r="13.01"/>
+  </g>
+</svg>
