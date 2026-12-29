@@ -118,7 +118,16 @@ function installClaude(){
  window.BDB_CLOUD={signOut:async()=>{await SB.auth.signOut();location.reload()},profil:()=>PROFIL,
   upload:async(blob,path)=>{const {data,error}=await SB.storage.from('photos').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(error)throw error;return data.path},
   url:async path=>{const {data,error}=await SB.storage.from('photos').createSignedUrl(path,3600);if(error)throw error;return data.signedUrl},
-  download:async path=>{const {data,error}=await SB.storage.from('photos').download(path);if(error)throw error;return data}};
+  download:async path=>{const {data,error}=await SB.storage.from('photos').download(path);if(error)throw error;return data},
+  /* Connecteur Claude : demandes d'analyse traitées par le Claude de l'utilisateur */
+  iaAsk:async(kind,titre,prompt)=>{const {data,error}=await SB.from('ia_demandes').insert({kind,titre,prompt:String(prompt).slice(0,120000)}).select('id').single();if(error)throw error;return data.id},
+  iaCancel:async id=>{await SB.from('ia_demandes').update({statut:'annule'}).eq('id',id)},
+  iaWait:(id,ms)=>new Promise((res,rej)=>{let done=false,ch=null,t=null;const end=(f,v)=>{if(done)return;done=true;clearInterval(t);clearTimeout(to);try{ch&&SB.removeChannel(ch)}catch(e){}f(v)};
+   const look=async()=>{const {data}=await SB.from('ia_demandes').select('statut,resultat').eq('id',id).maybeSingle();if(!data)return;if(data.statut==='fait')end(res,data.resultat);else if(data.statut==='annule')end(rej,new Error('annule'))};
+   try{ch=SB.channel('ia-'+id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'ia_demandes',filter:'id=eq.'+id},()=>look()).subscribe()}catch(e){}
+   t=setInterval(look,5000);const to=setTimeout(()=>end(rej,new Error('delai')),ms||45*60000)}),
+  mcpInfo:async()=>{const {data}=await SB.rpc('mcp_token_info');return data||null},
+  mcpNew:async()=>{const {data,error}=await SB.rpc('mcp_new_token');if(error)throw error;return URL_SB+'/functions/v1/bdb-mcp/'+data}};
 }
 function afterWrite(){
  /* Déconnexion : le bouton de l'application ferme aussi la session serveur */
