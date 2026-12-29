@@ -130,6 +130,8 @@ function installClaude(){
   mcpNew:async()=>{const {data,error}=await SB.rpc('mcp_new_token');if(error)throw error;return URL_SB+'/functions/v1/bdb-mcp/'+data}};
 }
 function afterWrite(){
+ /* Installation sur l'écran d'accueil : la page écrite remplace l'en-tête, on y remet manifeste et icônes */
+ try{const h=document.head;if(h&&!document.querySelector('link[rel=manifest]')){[['link',{rel:'manifest',href:'manifest.webmanifest'}],['link',{rel:'apple-touch-icon',href:'img/apple-touch-icon.png'}],['meta',{name:'theme-color',content:'#2A2B2D'}],['meta',{name:'apple-mobile-web-app-capable',content:'yes'}],['meta',{name:'mobile-web-app-capable',content:'yes'}],['meta',{name:'apple-mobile-web-app-status-bar-style',content:'black'}],['meta',{name:'apple-mobile-web-app-title',content:'BDB'}]].forEach(([t,a])=>{const e=document.createElement(t);Object.assign(e,a);for(const k in a)e.setAttribute(k,a[k]);h.appendChild(e)})}}catch(x){}
  /* Déconnexion : le bouton de l'application ferme aussi la session serveur */
  document.addEventListener('click',e=>{if(!PROFIL.is_admin&&e.target.closest&&e.target.closest('#logout')){e.stopImmediatePropagation();e.preventDefault();try{sessionStorage.removeItem('bdb-user')}catch(x){}window.BDB_CLOUD.signOut()}},true);
  SB.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')location.reload()});

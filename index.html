@@ -6,6 +6,13 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Application BDB</title>
 <link rel="icon" href="img/icone.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2A2B2D">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="BDB">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -36,5 +43,6 @@ button:disabled{opacity:.6}
 <noscript>JavaScript est nécessaire.</noscript>
 <script src="vendor/supabase-2.119.0.js"></script>
 <script src="bdb-cloud.js" data-app="app"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
