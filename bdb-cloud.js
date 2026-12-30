@@ -119,6 +119,8 @@ function installClaude(){
   upload:async(blob,path)=>{const {data,error}=await SB.storage.from('photos').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(error)throw error;return data.path},
   url:async path=>{const {data,error}=await SB.storage.from('photos').createSignedUrl(path,3600);if(error)throw error;return data.signedUrl},
   download:async path=>{const {data,error}=await SB.storage.from('photos').download(path);if(error)throw error;return data},
+  upFile:async(blob,path,type)=>{const {data,error}=await SB.storage.from('livrables').upload(path,blob,{contentType:type||blob.type||'application/octet-stream',upsert:false});if(error)throw error;return data.path},
+  dlFile:async path=>{const {data,error}=await SB.storage.from('livrables').download(path);if(error)throw error;return data},
   /* Connecteur Claude : demandes d'analyse traitées par le Claude de l'utilisateur */
   iaAsk:async(kind,titre,prompt)=>{const {data,error}=await SB.from('ia_demandes').insert({kind,titre,prompt:String(prompt).slice(0,120000)}).select('id').single();if(error)throw error;return data.id},
   iaCancel:async id=>{await SB.from('ia_demandes').update({statut:'annule'}).eq('id',id)},
