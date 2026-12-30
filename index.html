@@ -7,11 +7,11 @@
 <title>Application BDB</title>
 <link rel="icon" href="img/icone.svg">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2A2B2D">
+<meta name="theme-color" content="#EDE3D0" media="(max-width:760px)"><meta name="theme-color" content="#2A2B2D">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="BDB">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -33,11 +33,12 @@ button{margin-top:18px;width:100%;min-height:48px;border:0;border-radius:8px;bac
 button:disabled{opacity:.6}
 #g-err{color:#b00020;min-height:1.4em;margin:10px 0 0;font-size:14px}
 @media(max-width:760px){#gate{grid-template-columns:1fr}.g-l{padding:28px 20px;min-height:220px}.g-l img{width:170px}.g-l h1{font-size:28px;margin-top:24px}}
+@media(max-width:760px){body{background:#EDE3D0;color:#2A2B2D}.g-l{background:linear-gradient(rgba(237,227,208,.88),rgba(237,227,208,.95)),url(fond.jpg) center/cover;color:#2A2B2D}.g-r{background:#EDE3D0}}
 </style>
 </head>
 <body>
 <div id="gate">
-<div class="g-l"><img src="img/logo-baseline-blanc.svg" alt="BDB Travaux Publics"><h1>L'espace BDB</h1></div>
+<div class="g-l"><picture><source media="(max-width:760px)" srcset="img/logo-baseline-noir.svg"><img src="img/logo-baseline-blanc.svg" alt="BDB Travaux Publics"></picture><h1>L'espace BDB</h1></div>
 <div class="g-r"><div id="gate-box" aria-live="polite"><p>Chargement…</p></div></div>
 </div>
 <noscript>JavaScript est nécessaire.</noscript>
